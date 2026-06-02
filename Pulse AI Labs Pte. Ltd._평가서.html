@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulse AI Labs Pte. Ltd. — L-Camp Vietnam 2026 평가 리포트</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4ef; --card: #fff; --ink: #1c1c1c; --ink2: #444; --ink3: #888;
+    --border: #e4e2db; --green: #2d7a5f; --green-bg: #eaf4ef;
+    --amber: #b86b00; --amber-bg: #fef3e2; --red: #b83232; --red-bg: #fdecea;
+    --blue: #2563a8; --blue-bg: #eaf0fb; --lotte: #e60012; --lotte-bg: #fdecea;
+    --radius: 10px; --shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.7; }
+
+  /* TOPBAR */
+  .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .topbar-left { display: flex; align-items: center; gap: 16px; }
+  .topbar-back { font-size: 12px; color: var(--ink3); cursor: pointer; }
+  .topbar-sep { color: var(--border); }
+  .topbar-title { font-size: 13px; font-weight: 600; }
+  .topbar-right { display: flex; gap: 10px; }
+  .btn { font-size: 12px; font-family: 'IBM Plex Mono', monospace; padding: 6px 16px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--ink2); cursor: pointer; }
+  .btn:hover { background: var(--bg); }
+  .btn-lotte { background: var(--lotte); color: #fff; border-color: var(--lotte); }
+  .btn-lotte:hover { background: #c4000f; }
+
+  /* HERO */
+  .hero { background: var(--card); border-bottom: 1px solid var(--border); padding: 36px 40px 0; }
+  .hero-inner { max-width: 960px; margin: 0 auto; }
+  .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+  .hero-left { flex: 1; min-width: 260px; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .etag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+  .et-loc { background: var(--blue-bg); color: var(--blue); }
+  .et-ind { background: var(--amber-bg); color: var(--amber); }
+  .et-lotte { background: var(--lotte-bg); color: var(--lotte); }
+  .hero-name { font-size: 28px; font-weight: 700; line-height: 1.15; margin-bottom: 4px; }
+  .hero-sub { font-size: 13px; color: var(--ink3); margin-bottom: 10px; }
+  .hero-stage { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; background: #f0f0ee; color: #666; margin-bottom: 14px; }
+  .hero-desc { font-size: 13.5px; line-height: 1.75; color: var(--ink2); max-width: 560px; border-left: 3px solid var(--lotte); padding-left: 14px; }
+  .hero-assumption { margin-top: 14px; background: #fffbeb; border: 1px solid #f5e09a; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #92600a; max-width: 560px; }
+  .hero-assumption-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #b86b00; display: block; margin-bottom: 3px; }
+  .hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+  .result-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .rpill { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; padding: 6px 16px; border-radius: 20px; letter-spacing: 0.5px; }
+  .rpill-top { background: var(--lotte); color: #fff; }
+  .rpill-mid { background: var(--amber-bg); color: var(--amber); }
+  .rpill-out { background: #f0f0ee; color: #999; }
+  .rpill-ir-ok      { background: #eaf4ef; color: #2d7a5f; cursor: default; }
+  .rpill-ir-partial { background: #fef3e2; color: #b86b00; cursor: default; }
+  .rpill-ir-fail    { background: #f0f0ee; color: #999;    cursor: default; }
+  .rpill-ir-none    { background: #f0f0ee; color: #bbb;    cursor: default; }
+  .score-display { text-align: right; }
+  .score-big { font-family: 'IBM Plex Mono', monospace; font-size: 52px; font-weight: 600; color: var(--lotte); line-height: 1; }
+  .score-denom { font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: var(--ink3); }
+  .score-label { font-size: 11px; color: var(--ink3); margin-top: 4px; }
+  .hero-kpis { display: flex; gap: 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .kpi { flex: 1; min-width: 140px; padding: 16px 20px; border-right: 1px solid var(--border); }
+  .kpi:last-child { border-right: none; }
+  .kpi-label { font-size: 10px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  .kpi-val { font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; color: var(--ink); line-height: 1.1; }
+  .kpi-desc { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+
+  /* LAYOUT */
+  .main { max-width: 960px; margin: 0 auto; padding: 32px 40px 80px; }
+  .sec { display: flex; align-items: center; gap: 12px; margin: 40px 0 16px; }
+  .sec-num { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; background: var(--ink); color: #fff; padding: 3px 9px; border-radius: 4px; letter-spacing: 1px; }
+  .sec-title { font-size: 15px; font-weight: 700; }
+  .sec-badge { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; padding: 4px 14px; border-radius: 20px; }
+  .sb-lotte { background: var(--lotte-bg); color: var(--lotte); }
+
+  /* SCORECARD */
+  .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sc-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+  .sc-card.highlight { border-color: var(--lotte); border-width: 2px; }
+  .sc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .sc-label { font-size: 11px; font-family: 'IBM Plex Mono', monospace; color: var(--ink3); margin-bottom: 4px; }
+  .sc-name { font-size: 14px; font-weight: 700; }
+  .sc-name.lotte-name { color: var(--lotte); }
+  .sc-score { font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600; line-height: 1; }
+  .sc-score.h { color: var(--green); }
+  .sc-score.m { color: var(--amber); }
+  .sc-score.l { color: var(--red); }
+  .sc-grade { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+  .grade-h { background: var(--green-bg); color: var(--green); }
+  .grade-m { background: var(--amber-bg); color: var(--amber); }
+  .grade-l { background: var(--red-bg); color: var(--red); }
+  .sc-comment { font-size: 12.5px; color: var(--ink2); line-height: 1.7; }
+  .sc-full { grid-column: 1 / -1; }
+  .sc-summary { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; box-shadow: var(--shadow); }
+  .ss-label { font-size: 13px; font-weight: 600; }
+  .ss-sub { font-size: 12px; color: var(--ink3); margin-top: 2px; }
+  .ss-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .ss-score { font-family: 'IBM Plex Mono', monospace; font-size: 32px; font-weight: 600; color: var(--lotte); }
+  .ss-denom { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--ink3); }
+  .ss-verdict { font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+  .sv-top { background: var(--lotte); color: #fff; }
+  .sv-mid { background: var(--amber-bg); color: var(--amber); }
+  .sv-out { background: #f0f0ee; color: #999; }
+
+  /* LOTTE PoC BOX */
+  .poc-box { background: var(--card); border: 2px solid var(--lotte); border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--shadow); margin-bottom: 10px; }
+  .poc-box-title { font-size: 12px; font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: var(--lotte); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+  .poc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .poc-item .poc-label { font-size: 10px; font-family: 'IBM Plex Mono', monospace; color: var(--ink3); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .poc-item .poc-val { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+  .poc-full { grid-column: 1 / -1; }
+
+  /* SWOT */
+  .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .swot-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+  .swot-title { font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+  .swot-title.s { color: var(--green); } .swot-title.w { color: var(--amber); }
+  .swot-title.o { color: var(--blue); } .swot-title.t { color: var(--red); }
+  .swot-list { list-style: none; padding: 0; }
+  .swot-list li { font-size: 12.5px; color: var(--ink2); padding: 5px 0 5px 18px; position: relative; line-height: 1.6; border-bottom: 1px solid var(--border); }
+  .swot-list li:last-child { border-bottom: none; }
+  .swot-list li::before { position: absolute; left: 0; font-weight: 700; }
+  .swot-list.s li::before { content: '✓'; color: var(--green); }
+  .swot-list.w li::before { content: '–'; color: var(--amber); }
+  .swot-list.o li::before { content: '↗'; color: var(--blue); }
+  .swot-list.t li::before { content: '!'; color: var(--red); }
+
+  /* RISK TABLE */
+  .risk-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .risk-table th { background: #fafaf7; padding: 10px 16px; text-align: left; font-size: 11px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); border-bottom: 1px solid var(--border); }
+  .risk-table td { padding: 11px 16px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--ink2); }
+  .risk-table tr:last-child td { border-bottom: none; }
+  .rpill-sm { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 10px; letter-spacing: 0.5px; }
+  .rp-h { background: var(--red-bg); color: var(--red); }
+  .rp-m { background: var(--amber-bg); color: var(--amber); }
+  .rp-l { background: var(--green-bg); color: var(--green); }
+
+  /* DEEP DIVE */
+  .biz-type-badges { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .biz-badge { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 4px 12px; border-radius: 20px; }
+  .biz-badge.active { background: var(--green-bg); color: var(--green); }
+  .biz-badge.inactive { background: #f0f0ee; color: #999; }
+  .deep-category-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--green); padding: 10px 0 8px; border-bottom: 2px solid var(--green); margin-bottom: 12px; }
+  .deep-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
+  .deep-hd { padding: 14px 20px; background: #fafaf7; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+  .deep-hd:hover { background: #f2f1ec; }
+  .deep-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink3); }
+  .deep-title { font-size: 13px; font-weight: 600; flex: 1; }
+  .dvtag { font-size: 11px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; padding: 3px 10px; border-radius: 4px; letter-spacing: 0.5px; }
+  .dv-g { background: var(--green-bg); color: var(--green); }
+  .dv-a { background: var(--amber-bg); color: var(--amber); }
+  .dv-r { background: var(--red-bg); color: var(--red); }
+  .deep-arrow { font-size: 12px; color: var(--ink3); transition: transform 0.2s; }
+  .deep-body { padding: 16px 20px; font-size: 12.5px; line-height: 1.8; color: var(--ink2); display: none; }
+  .deep-body.open { display: block; }
+
+  /* VERDICT */
+  .verdict-card { background: var(--lotte); color: #fff; border-radius: var(--radius); padding: 28px 32px; margin-top: 4px; display: flex; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .vc-left { flex: 1; min-width: 260px; }
+  .vc-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+  .vc-score-line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+  .vc-score { font-family: 'IBM Plex Mono', monospace; font-size: 48px; font-weight: 600; line-height: 1; }
+  .vc-denom { font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: rgba(255,255,255,0.5); }
+  .vc-verdict { font-size: 14px; font-weight: 600; background: rgba(255,255,255,0.15); display: inline-block; padding: 6px 16px; border-radius: 20px; margin-bottom: 14px; }
+  .vc-text { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.85); }
+  .vc-right { min-width: 200px; }
+  .vc-breakdown { list-style: none; padding: 0; }
+  .vc-breakdown li { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 12.5px; color: rgba(255,255,255,0.8); }
+  .vc-breakdown li:last-child { border-bottom: none; }
+  .vc-pts { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: #fff; }
+
+  /* TEAM RESEARCH */
+  .team-research-notice { background: var(--amber-bg); border: 1px solid var(--amber); border-radius: 8px; padding: 12px 18px; font-size: 13px; color: var(--amber); margin-bottom: 12px; }
+  .team-overall-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .toc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+  .toc-title { font-size: 14px; font-weight: 700; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .toc-item { background: #fafaf7; border-radius: 6px; padding: 10px 14px; }
+  .toc-full { grid-column: 1 / -1; }
+  .toc-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  .toc-val { font-size: 12.5px; color: var(--ink2); line-height: 1.6; }
+  .toc-queries { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink3); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
+  .member-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .member-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .member-name { font-size: 15px; font-weight: 700; }
+  .member-role { font-size: 12px; color: var(--ink3); margin-top: 2px; }
+  .member-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .linkedin-link { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0077b5; background: #eaf4fb; padding: 3px 10px; border-radius: 4px; text-decoration: none; font-weight: 600; }
+  .linkedin-found { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0077b5; background: #eaf4fb; padding: 3px 10px; border-radius: 4px; }
+  .linkedin-none { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink3); background: #f0f0ee; padding: 3px 10px; border-radius: 4px; }
+  .member-flags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .flag-item { font-size: 11px; background: var(--red-bg); color: var(--red); padding: 3px 10px; border-radius: 4px; }
+  .member-achv { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .achv-item { font-size: 11px; background: var(--green-bg); color: var(--green); padding: 3px 10px; border-radius: 4px; }
+  .prev-startups { font-size: 12px; color: var(--blue); background: var(--blue-bg); padding: 5px 12px; border-radius: 4px; margin-bottom: 10px; }
+  .ps-label { font-weight: 600; }
+  .member-section-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); margin: 12px 0 6px; }
+  .member-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 6px; }
+  .member-table th { background: #fafaf7; padding: 7px 10px; text-align: left; font-size: 10px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); border-bottom: 1px solid var(--border); }
+  .member-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); color: var(--ink2); line-height: 1.5; }
+  .member-table tr:last-child td { border-bottom: none; }
+  .member-assessment { background: #fafaf7; border-radius: 6px; padding: 12px 14px; margin-top: 10px; font-size: 12.5px; line-height: 1.7; color: var(--ink2); }
+  .ma-domain { margin-bottom: 6px; }
+  .ma-overall { color: var(--ink); }
+
+  /* FOOTER */
+  .footer { max-width: 960px; margin: 0 auto; padding: 20px 40px 40px; display: flex; justify-content: space-between; border-top: 1px solid var(--border); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink3); }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-back" onclick="window.location.href='dashboard.html'">← 대시보드</span>
+    <span class="topbar-sep">/</span>
+    <span class="topbar-title">Pulse AI Labs Pte. Ltd.</span>
+  </div>
+  <div class="topbar-right">
+    <button class="btn" onclick="window.print()">PDF 저장</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="etag et-loc">Ho Chi Minh City, Vietnam</span>
+          <span class="etag et-ind">AI/SaaS</span>
+          <span class="etag et-lotte">L-Camp Vietnam 2026</span>
+        </div>
+        <div class="hero-name">Pulse AI Labs Pte. Ltd.</div>
+        <div class="hero-sub">설립 2026 · https://thepulseapi.com</div>
+        <span class="hero-stage">Idea</span>
+        <p class="hero-desc">쿠키나 로그인 없이 방문하는 익명 사용자(전체 트래픽의 98%)가 개인화 경험을 받지 못하는 문제를 겪고 있다. Pulse AI Labs는 디바이스, 시간대, 추천 소스 등 행동 신호를 50ms 이내에 분석하여 페르소나를 추론하는 PulseAPI를 통해 API 호출당 과금 방식으로 이를 해결한다고 주장한다.</p>
+        <div class="hero-assumption">
+          <span class="hero-assumption-label">⚠ 핵심 미검증 가정</span>
+          회사가 실제로 법인 등록되어 있고, 주장된 기술 스택이 작동 가능한 MVP로 구현되어 있다는 전제가 검증되지 않았다.
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="result-pills">
+          <span class="rpill rpill-out">✕ 탈락</span>
+          <span class="rpill rpill-ir-ok">📄 IR Deck 반영됨</span>
+        </div>
+        <div class="score-display">
+          <span class="score-big">10</span><span class="score-denom"> / 30</span>
+          <div class="score-label">L-Camp 평가 점수</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-kpis">
+      <div class="kpi"><div class="kpi-val">$0</div><div class="kpi-desc">[미확인] 현재 매출 없음</div></div>
+<div class="kpi"><div class="kpi-val">0</div><div class="kpi-desc">[미확인] 파일럿 고객 없음, 3개 베트남 셀러와 논의 중이라 주장</div></div>
+<div class="kpi"><div class="kpi-val">Pre-Seed · $200K</div><div class="kpi-desc">[미확인] 현재 진행 중이라 주장, 투자자 정보 없음</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- SCORECARD -->
+  <div class="sec">
+    <span class="sec-num">STEP 01</span>
+    <span class="sec-title">평가 스코어카드</span>
+    <span class="sec-badge sb-lotte">탈락</span>
+  </div>
+
+  <div class="sc-grid">
+    <div class="sc-card"><div class="sc-top"><div class="sc-name">A. 시장 매력도 및 확장 가능성</div><div class="sc-score l">2<span style="font-size:14px;color:var(--ink3);">/5</span></div></div><div class="sc-grade grade-l">하</div><div class="sc-comment">[부분 확인] IR Deck에서 미국 이커머스 시장 $260B 손실 규모를 언급하나 베트남/APAC SAM/SOM 세분화 없음. 쿠키 deprecation은 실제 트렌드이나 [미확인] 경쟁사 대비 기술적 우위 주장(Nosto/Algolia 비교표)은 독립적 검증 불가. 시장 확장 가능성은 서술되었으나 구체적 진입 전략이나 초기 시장 검증 데이터 부재.</div></div>
+<div class="sc-card"><div class="sc-top"><div class="sc-name">B. 비즈니스 우수성 및 투자 적합성</div><div class="sc-score l">1<span style="font-size:14px;color:var(--ink3);">/5</span></div></div><div class="sc-grade grade-l">하</div><div class="sc-comment">[미확인] 문제-솔루션 구조는 명확하나 실제 작동하는 제품 존재 여부 확인 불가. IR Deck의 A/B 테스트 결과(+33% 전환율)는 출처·기간·트래픽 규모 구체성 없음. [미확인] 5개 파일럿 2026년 4월 예정이라 주장하나 LOI, 계약서, 고객명 없음. AWS Activate $24K 크레딧 및 USPTO 특허 출원 주장은 팀 리서치 결과 증거 발견 안 됨. 투자 유치 이력 전무. 과금 모델($99-1,499)은 제시되나 실제 거래 근거 없음.</div></div>
+<div class="sc-card"><div class="sc-top"><div class="sc-name">C. 사회적 가치</div><div class="sc-score m">3<span style="font-size:14px;color:var(--ink3);">/5</span></div></div><div class="sc-grade grade-m">중</div><div class="sc-comment">[부분 확인] 쿠키 없는 개인화를 통한 프라이버시 보호 및 베트남 Law No. 134/2025/QH15 준수 주장은 방향성 타당하나 실제 구현된 compliance 증명 없음. 익명 사용자 차별 해소('Instant Inclusion') 개념은 사회적 가치 잠재력 있으나 실제 영향 측정 불가. Rust 기반 에너지 효율 주장은 이론적으로 타당하나 실측 데이터 부재. 사회문제와 솔루션 간 논리적 연결성은 있으나 실증 부족.</div></div>
+<div class="sc-card"><div class="sc-top"><div class="sc-name">D. 팀 역량 및 실행 기반</div><div class="sc-score l">1<span style="font-size:14px;color:var(--ink3);">/5</span></div></div><div class="sc-grade grade-l">하</div><div class="sc-comment">[중대한 신뢰성 문제 확인] 팀 리서치 결과 다수의 치명적 불일치 발견: (1) [미확인] 싱가포르 법인 등록 증거 없음, (2) [미확인] 자가 보고한 Cox Automotive·Criteo 경력은 LinkedIn에서 확인 불가, (3) [확인] 현재 GSI Software(건설 소프트웨어) 재직 중으로 애드테크 도메인과 불일치, (4) [미확인] 다른 팀원 전혀 식별 안 됨 — 1인 창업자로 추정, (5) [미확인] 특허 출원·AWS 크레딧·Antler 참여 증거 없음. 20년 경력 주장이나 LinkedIn은 15년 표시. 건설 업계 마이크로서비스 경험은 실시간 추천 엔진 구축과 직접 연관성 낮음. 핵심 인력 의존 리스크 극대.</div></div>
+    <!-- E항목: 전체 너비 -->
+    <div class="sc-card sc-full highlight">
+      <div class="sc-label">E · 롯데 PoC 적합성 (10점)</div>
+      <div class="sc-top">
+        <div class="sc-name lotte-name">롯데 PoC 적합성</div>
+        <div>
+          <div class="sc-score l">3<span style="font-size:14px;color:var(--ink3);">/10</span></div>
+        </div>
+      </div>
+      <div class="sc-grade grade-l">하</div>
+      <div class="sc-comment">[부분 확인] 주요 사업 분야(유통·호텔·AI) 부합. 롯데마트·백화점·시네마·이노베이트 구체적 언급. 그러나 PoC 아이디어는 일반적 개인화 제안 수준으로 롯데 인프라 특화 활용 방안 불명확. '롯데이노베이트 API 게이트웨이 통합'은 기술적으로 가능하나 실제 협의 여부·기술 스펙 매칭 근거 없음. [미확인] 롯데 측과의 사전 논의나 관계 증빙 전무. 제품 실존 여부가 불확실한 상태에서 PoC 실행 가능성 낮음. 4-6개월 타임라인·15-20% 전환율 목표는 근거 부족.</div>
+    </div>
+  </div>
+
+  <div class="sc-summary">
+    <div>
+      <div class="ss-label">종합 평가 점수</div>
+      <div class="ss-sub">A 2 + B 1 + C 3 + D 1 + E 3</div>
+    </div>
+    <div class="ss-right">
+      <div><span class="ss-score">10</span><span class="ss-denom"> / 30</span></div>
+      <span class="ss-verdict ss-verdict sv-out">탈락</span>
+    </div>
+  </div>
+
+  <!-- LOTTE PoC -->
+  <div class="sec">
+    <span class="sec-num">LOTTE</span>
+    <span class="sec-title">롯데 PoC 협업 정보</span>
+  </div>
+
+  <div class="poc-box">
+    <div class="poc-box-title">🏢 Lotte Collaboration Details</div>
+    <div class="poc-grid">
+      <div class="poc-item">
+        <div class="poc-label">연계 사업 영역</div>
+        <div class="poc-val">Retail/Commerce, Hospitality/Hotel/Tourism, AI/IT</div>
+      </div>
+      <div class="poc-item">
+        <div class="poc-label">협업 희망 계열사</div>
+        <div class="poc-val">LOTTE Mart, LOTTE Department Store, LOTTE Cinema, LOTTE Innovate</div>
+      </div>
+      <div class="poc-item poc-full">
+        <div class="poc-label">제안 PoC 아이디어</div>
+        <div class="poc-val">롯데마트 및 시네마 앱에서 익명 사용자 대상 실시간 상품/콘텐츠 추천 A/B 테스트 (4-6개월). EchoGraph 엔진을 롯데이노베이트 API 게이트웨이에 통합하여 장바구니 크기 15-20% 증가 목표.</div>
+      </div>
+      <div class="poc-item poc-full">
+        <div class="poc-label">ESG 임팩트 및 롯데 협업을 통한 임팩트 창출</div>
+        <div class="poc-val">1. Governance (G): Ethics-First Data Sovereignty
+The Problem: Standard personalization relies on intrusive tracking, posing a major risk under Vietnam’s Law No. 134/2025/QH15 (Law on AI) and the Personal Information Protection Law (PIPL).
+
+PulseAPI Impact: Our "Zero-PII" architecture eliminates the collection of names, emails, and persistent history. By mapping intent without identity, we reduce LOTTE’s compliance risk and liability for data breaches—a core governance priority for 2026.
+
+LOTTE PoC Synergy: Collaboration with LOTTE would allow us to establish a Gold Standard for Ethical AI in Vietnam, proving that high-conversion retail does not require the sacrifice of consumer privacy.
+
+2. Social (S): Enhancing Consumer Autonomy & Inclusion
+The Problem: Traditional AI often creates "filter bubbles" based on historical demographic data, which can lead to exclusion or discriminatory pricing.
+
+PulseAPI Impact: By focusing on current intent rather than past identity, PulseAPI democratizes the shopping experience. It treats every visitor (including first-time, anonymous, or lower-income users without digital histories) with the same level of high-quality service.
+
+LOTTE PoC Synergy: Within LOTTE Mart and Cinema, our PoC will focus on "Instant Inclusion"—ensuring that new customers feel immediate "social value" through a personalized journey that doesn't require them to surrender personal data.
+
+3. Environmental (E): Energy-Efficient Inference
+The Problem: Heavy AI models contribute significantly to data center energy consumption, a growing concern for retailers aiming for 2040 Carbon Neutrality.
+
+PulseAPI Impact: Our engine is built in Rust, a language known for extreme memory safety and high energy efficiency. Our sub-50ms inference uses significantly less compute power per request compared to legacy Python-based models.
+
+LOTTE PoC Synergy: We will utilize our AWS Activate credits to run the PoC on energy-optimized cloud instances. This allows LOTTE to scale its AI capabilities without a proportional increase in its Scope 3 carbon emissions.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM DEEP RESEARCH -->
+  <div class="sec">
+    <span class="sec-num">RESEARCH</span>
+    <span class="sec-title">팀 딥리서치 — 창업자 및 핵심 멤버 배경 검증</span>
+  </div>
+
+  <div class="team-overall-card">
+  <div class="toc-header"><span class="toc-title">Team Overall Assessment</span><span class="rpill-sm rp-m">Key-person dependency: CRITICAL - Appears to be a solo founder with no identifiable co-founders or team members. All technical, business, and execution risk concentrated in one individual.</span></div>
+  <div class="toc-grid">
+    <div class="toc-item"><div class="toc-label">Domain Coverage</div><div class="toc-val">INSUFFICIENT - Only one team member identified with no verifiable ad-tech or e-commerce personalization experience. Claims of 'deep domain expertise in ad-tech' cannot be substantiated. Current technical background is in general microservices architecture for construction industry software.</div></div>
+    <div class="toc-item"><div class="toc-label">Team Completeness</div><div class="toc-val">SEVERELY INCOMPLETE - No CTO, CPO, Head of Engineering, or business co-founder identified despite claims of '5 pilots launching April 2026' and building 'production-ready infrastructure in 120 days.' A pre-seed startup claiming to handle 10,000+ concurrent requests would typically require a technical team of 3-5 engineers minimum.</div></div>
+    <div class="toc-item toc-full"><div class="toc-label">Credibility Assessment</div><div class="toc-val">HIGH RISK / LOW CREDIBILITY - Multiple material discrepancies identified:
+1. Company does not appear to be officially registered in Singapore
+2. Self-reported experience at major companies (Cox Automotive, Criteo) unverified
+3. No evidence of claimed IP (patent-pending), AWS credits, or accelerator participation
+4. Experience mismatch: construction software vs. ad-tech personalization
+5. No identifiable team beyond solo founder
+6. Website lacks substantive content, team bios, or product demonstration
+7. Timeline claims appear unrealistic for stated team size</div></div>
+    <div class="toc-item toc-full" style="background:var(--red-bg);border-radius:6px;padding:10px 14px;"><div class="toc-label" style="color:var(--red);">⚠ Biggest Gap</div><div class="toc-val" style="color:var(--red);font-weight:600;">CRITICAL GAPS ACROSS MULTIPLE DIMENSIONS:
+1. LEGAL: No verifiable company registration
+2. TEAM: No identifiable team members beyond founder
+3. DOMAIN EXPERTISE: No verified ad-tech/personalization experience despite core business claim
+4. TECHNICAL CREDIBILITY: Claims don't match verifiable background (construction software vs. real-time recommendation engines)
+5. TRACTION: No evidence of pilots, customers, or product deployment
+6. FUNDING: AWS credits, Antler participation, and AngelCentral connections cannot be verified
+
+RECOMMENDATION: PROCEED WITH EXTREME CAUTION. Request:
+- Official Singapore company registration documents (ACRA)
+- Verified employment history (references from Cox Automotive, Criteo)
+- USPTO patent application number
+- AWS Activate credit approval documentation
+- Introduction to other team members
+- Product demo with live API endpoints
+- Pilot customer LOIs or contracts</div></div>
+  </div>
+  <div class="toc-queries">Search queries: Suman Bonakurthi LinkedIn · Suman Bonakurthi Pulse AI Labs · thepulseapi.com founders team · Suman Bonakurthi Cox Automotive · Suman Bonakurthi Criteo ad-tech · Suman Bonakurthi Vietnam Da Nang</div>
+</div><div class="member-card">
+  <div class="member-header">
+    <div class="member-info"><div class="member-name">Suman Bonakurthi</div><div class="member-role">Founder</div></div>
+    <div class="member-meta"><a href="https://www.linkedin.com/in/suman-bonakurthi/" target="_blank" class="linkedin-link">LinkedIn ↗</a><span class="sc-grade grade-m" style="margin-left:8px;">Domain: Medium</span></div>
+  </div><div class='member-flags'><span class='flag-item'>⚑ CRITICAL: No public company registration found for 'Pulse AI Labs Pte. Ltd.' in Singapore corporate registry</span><span class='flag-item'>⚑ CRITICAL: Self-reported claims about Cox Automotive and Criteo experience cannot be verified through LinkedIn profile or web searches</span><span class='flag-item'>⚑ Current employer (GSI Software) is in construction software, not ad-tech or e-commerce</span><span class='flag-item'>⚑ No verifiable evidence of 20+ years experience as claimed (LinkedIn shows 15 years)</span><span class='flag-item'>⚑ No evidence of USPTO patent filing for 'EchoGraph' technology</span><span class='flag-item'>⚑ No evidence of AWS Activate credits or Antler accelerator participation</span><span class='flag-item'>⚑ Website thepulseapi.com provides no team information, company details, or product demo</span><span class='flag-item'>⚑ No verifiable LinkedIn profiles or public information for any other team members</span><span class='flag-item'>⚑ LinkedIn profile shows current employment at GSI Software, not Pulse AI Labs</span></div><div class="member-section-title">Education</div><table class="member-table"><thead><tr><th>Degree/Field</th><th>Institution</th><th>Year</th><th>Verification</th></tr></thead><tbody><tr><td>Unknown/Unknown</td><td>University of Hertfordshire</td><td>Unknown</td><td style="font-size:10px;color:var(--ink3);">[Partially Verified]</td></tr></tbody></table><div class="member-section-title">Work History</div><table class="member-table"><thead><tr><th>Company</th><th>Role</th><th>Period</th><th>Notes</th><th>Verification</th></tr></thead><tbody><tr><td>GSI Software (Vietnam)</td><td>Microservices Architect</td><td>Current (as of Dec 2024)</td><td style="font-size:11px;">Results-oriented Microservices Architect with 15 years of experience in designing distributed systems. Based in Ho Chi Minh City Metropolitan Area.</td><td style="font-size:10px;color:var(--ink3);">[Verified]</td></tr><tr><td>Previous companies</td><td>Various technical roles</td><td>15+ years experience total</td><td style="font-size:11px;">LinkedIn profile indicates 15 years of technical architecture experience but specific prior employers beyond GSI Software are not publicly visible</td><td style="font-size:10px;color:var(--ink3);">[Unverified]</td></tr></tbody></table><div class="member-assessment"><div class="ma-domain"><strong>Domain Relevance:</strong> 15 years of microservices architecture experience is relevant for building distributed systems and APIs. However, no verifiable evidence found of specific experience at Cox Automotive, Criteo, or in ad-tech/commerce personalization as claimed. Current role at GSI Software (construction industry software) does not directly align with ad-tech/recommendation engines. Vietnam/Da Nang location aligns with stated tech hub strategy.</div><div class="ma-overall"><strong>Overall:</strong> SIGNIFICANT CREDIBILITY CONCERNS. While Suman Bonakurthi has verifiable technical experience as a microservices architect in Vietnam, multiple critical claims cannot be verified: (1) No company registration exists for Pulse AI Labs Pte. Ltd., (2) Claims about senior roles at Cox Automotive and Criteo are unsubstantiated, (3) No evidence of patent filing or AWS credits, (4) No other team members identified. The profile suggests actual experience is in construction software, not ad-tech.</div></div></div>
+
+  <!-- RISK -->
+  <div class="sec">
+    <span class="sec-num">ANALYSIS</span>
+    <span class="sec-title">리스크 평가</span>
+  </div>
+
+  <table class="risk-table">
+    <thead><tr><th>리스크 항목</th><th>수준</th><th>비고</th></tr></thead>
+    <tbody><tr><td>회사 법적 실재성 미확인</td><td><span class="rpill-sm rp-h">높음</span></td><td>[미확인] 싱가포르 법인 등록 증거 없음. ACRA 검색 결과 부재. 투자 및 계약 체결 법적 불가.</td></tr>
+<tr><td>창업자 경력 허위 기재 가능성</td><td><span class="rpill-sm rp-h">높음</span></td><td>[미확인] Cox Automotive, Criteo 재직 이력 LinkedIn 및 웹 검색으로 확인 불가. 현재 GSI Software(건설 소프트웨어) 재직으로 도메인 불일치.</td></tr>
+<tr><td>팀 부재 — 1인 창업자</td><td><span class="rpill-sm rp-h">높음</span></td><td>[확인] 다른 팀원 식별 안 됨. Pre-seed 단계에서 기술 개발·파일럿 운영·투자 유치 동시 수행 불가능.</td></tr>
+<tr><td>제품 실존 여부 불명</td><td><span class="rpill-sm rp-h">높음</span></td><td>[미확인] MVP, API 데모, 테스트 환경 공개 안 됨. IR Deck의 A/B 테스트 결과 출처 불명. 파일럿 고객 LOI 없음.</td></tr>
+<tr><td>트랙션 주장 전혀 검증 안 됨</td><td><span class="rpill-sm rp-h">높음</span></td><td>[미확인] AWS 크레딧, 특허 출원, Antler 참여, 5개 파일럿 논의 모두 증빙 없음.</td></tr>
+<tr><td>롯데 PoC 실행 가능성 낮음</td><td><span class="rpill-sm rp-h">높음</span></td><td>[미확인] 롯데 측과의 사전 협의 증빙 없음. 제품 미검증 상태에서 4-6개월 PoC는 비현실적.</td></tr></tbody>
+  </table>
+
+  <!-- DEEP DIVE -->
+  <div class="sec">
+    <span class="sec-num">ANALYSIS</span>
+    <span class="sec-title">사업 유형별 핵심 평가 항목</span>
+  </div>
+
+  <div class="biz-type-badges"><span class="biz-badge active">✓ 기술 기반</span>
+<span class="biz-badge inactive">– 플랫폼</span>
+<span class="biz-badge inactive">– 제조/하드웨어</span>
+<span class="biz-badge active">✓ SaaS/소프트웨어</span>
+<span class="biz-badge inactive">– 커머스/브랜드</span>
+<span class="biz-badge inactive">– 헬스케어/바이오/웰니스</span>
+<span class="biz-badge inactive">– 물류/O2O</span>
+<span class="biz-badge inactive">– 기후테크/환경 솔루션</span>
+<span class="biz-badge inactive">– B2G/공공 교육 사회 서비스</span></div>
+
+  <div class="deep-category-label">Category A — SaaS/소프트웨어</div>
+<div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">A-1</span><span class="deep-title">시장 규모 및 성장성</span><span class="dvtag dv-r">근거 불충분</span><span class="deep-arrow">▾</span></div><div class="deep-body">[부분 확인] IR Deck에서 미국 이커머스 시장 $260B 손실 규모를 언급하나 베트남/APAC 시장의 SAM/SOM 세분화가 전혀 없음. 쿠키 deprecation 트렌드는 실제 존재하나, [미확인] 경쟁사 대비 기술적 우위 주장(Nosto/Algolia 비교표)은 독립적 검증이 불가능함. 시장 확장 가능성은 서술되었으나 구체적 진입 전략이나 초기 시장 검증 데이터가 부재하여 실제 기회 포착 가능성 판단 어려움.</div></div><div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">A-3</span><span class="deep-title">경쟁 우위 및 진입장벽</span><span class="dvtag dv-r">검증 불가</span><span class="deep-arrow">▾</span></div><div class="deep-body">[미확인] 50ms 응답속도 및 Rust 기반 EchoGraph™ 엔진의 기술적 우위 주장은 벤치마크 데이터나 독립 테스트 결과 없이 자가 보고에만 의존. USPTO 특허 출원 주장은 팀 리서치 결과 증거 발견 안 됨. [미확인] Criteo, Dynamic Yield 등 글로벌 경쟁사 대비 차별점으로 제시한 '쿠키 없는 실시간 개인화'는 이미 여러 업체가 유사 솔루션 제공 중. AWS Activate $24K 크레딧 주장도 검증 불가하여 기술 인프라 실존 여부 의문.</div></div><div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">A-4</span><span class="deep-title">초기 고객 확보 및 Traction</span><span class="dvtag dv-r">실적 전무</span><span class="deep-arrow">▾</span></div><div class="deep-body">[미확인] 매출 0원, 사용자 0명, 파트너십 0건으로 상업적 검증 전무. IR Deck의 A/B 테스트 결과(+33% 전환율)는 출처, 기간, 트래픽 규모 구체성 없이 신뢰성 낮음. [미확인] 2026년 4월 5개 파일럿 예정이라 주장하나 LOI, 계약서, 고객명 등 증빙 자료 전혀 없음. 과금 모델($99-1,499)은 제시되나 실제 거래 근거 없고, 현재 raising 중이나 투자 유치 이력 전무하여 시장 검증 단계 이전으로 판단됨.</div></div><div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">A-5</span><span class="deep-title">Unit Economics 및 수익 모델</span><span class="dvtag dv-a">모델 미검증</span><span class="deep-arrow">▾</span></div><div class="deep-body">[부분 확인] API 호출당 과금 방식과 3단계 티어($99-1,499) 가격 구조는 논리적으로 설계되었으나, 실제 고객 데이터가 없어 CAC, LTV, Churn rate 등 핵심 지표 전혀 측정 불가. [미확인] AWS 인프라 비용 및 Rust 기반 서버 효율성 주장은 실측 데이터 없음. 다중 테넌트 아키텍처의 확장성 주장은 이론적으로 타당하나 실제 트래픽 처리 증명 부재. 수익 모델 실행 가능성 검증 위해 최소 파일럿 필요.</div></div>
+<div class="deep-category-label">Category D — 팀</div>
+<div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">D-1</span><span class="deep-title">창업자 및 팀 역량</span><span class="dvtag dv-r">중대한 신뢰성 문제</span><span class="deep-arrow">▾</span></div><div class="deep-body">[중대한 신뢰성 문제 확인] 팀 리서치 결과 다수의 치명적 불일치 발견: (1) [미확인] 싱가포르 법인 등록 증거 없음, (2) [미확인] 자가 보고한 Cox Automotive·Criteo 경력은 LinkedIn에서 확인 불가, (3) [확인] 현재 GSI Software(건설 소프트웨어) 재직 중으로 애드테크 도메인과 불일치, (4) [미확인] 다른 팀원 전혀 식별 안 됨—1인 창업자로 추정. 20년 경력 주장이나 LinkedIn은 15년 표시. 건설 업계 마이크로서비스 경험은 실시간 추천 엔진 구축과 직접 연관성 낮음.</div></div><div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">D-2</span><span class="deep-title">팀 완성도 및 Key Man Risk</span><span class="dvtag dv-r">극심한 리스크</span><span class="deep-arrow">▾</span></div><div class="deep-body">[미확인] IR Deck에서 '20년 경험 보유 팀'이라 주장하나 실제로는 1인 창업자로 추정됨. CTO, AI/ML 전문가, 비즈니스 개발 담당 등 핵심 인력 전무. [미확인] Antler 참여 주장도 증거 없음. 10,000+ 동시 요청 처리, Bayesian 추론 엔진, 다중 테넌트 아키텍처 등 고난도 기술 구현을 1인이 120일 내 완료했다는 주장은 현실성 낮음. Key Man Risk 극대화 상태로 창업자 부재 시 사업 지속 불가능.</div></div><div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">D-3</span><span class="deep-title">도메인 전문성 및 네트워크</span><span class="dvtag dv-r">검증 불가</span><span class="deep-arrow">▾</span></div><div class="deep-body">[미확인] Cox Automotive, Criteo 등 글로벌 애드테크 기업 경력 주장은 LinkedIn 프로필에서 확인 불가. [확인] 현재 GSI Software(건설 ERP) 재직은 이커머스/개인화 도메인과 무관. [미확인] 베트남·동남아시아 생태계 내 전략적 파트너십, 엔젤 네트워크 관계 주장은 구체적 증거 없음. 'Cold Start 문제' 이해도는 이론적으로 서술되었으나 실무 해결 경험 검증 불가. 도메인 전문성 부재로 제품-시장 적합성 찾기 어려울 것으로 예상.</div></div>
+
+  <!-- SWOT -->
+  <div class="sec">
+    <span class="sec-num">ANALYSIS</span>
+    <span class="sec-title">SWOT 분석</span>
+  </div>
+
+  <div class="swot-grid">
+    <div class="swot-card">
+      <div class="swot-title s">강점 (Strengths)</div>
+      <ul class="swot-list s"><li>[부분 확인] 쿠키 deprecation 이후 개인화 수요는 실재하는 시장 트렌드</li>
+<li>[부분 확인] 프라이버시 우선 아키텍처 방향은 베트남 AI법 흐름과 부합</li>
+<li>[부분 확인] 50ms 미만 지연시간 목표는 기술적으로 차별화 가능성 있음(단, 실증 안 됨)</li></ul>
+    </div>
+    <div class="swot-card">
+      <div class="swot-title w">약점 (Weaknesses)</div>
+      <ul class="swot-list w"><li>[확인] 회사 법인 등록 증거 없음 — 법적 실체 불명확</li>
+<li>[확인] 창업자 1인 외 팀원 전무 — 기술·영업·운영 전 부문 핵심인력 부재</li>
+<li>[미확인] 제품 MVP 실존 여부 불명 — 데모 불가, API 엔드포인트 공개 안 됨</li>
+<li>[미확인] 주장된 트랙션(A/B 테스트 결과, 파일럿 논의) 전혀 검증 안 됨</li></ul>
+    </div>
+    <div class="swot-card">
+      <div class="swot-title o">기회 (Opportunities)</div>
+      <ul class="swot-list o"><li>베트남 이커머스 성장 및 개인정보 보호 규제 강화 추세</li>
+<li>롯데 계열사의 옴니채널 디지털 전환 수요</li>
+<li>AI 에이전트 상거래 확산 시 실시간 인텐트 API 필요성 증가</li></ul>
+    </div>
+    <div class="swot-card">
+      <div class="swot-title t">위협 (Threats)</div>
+      <ul class="swot-list t"><li>Algolia, Nosto 등 기존 플레이어의 쿠키리스 솔루션 전환 가속화</li>
+<li>회사 실재성 및 경력 허위 기재 의혹으로 인한 신뢰 손실</li>
+<li>1인 창업자 구조로 인한 실행 리스크 — 기술 개발·영업·고객 지원 동시 수행 불가</li>
+<li>법인 미등록 상태에서 투자 유치 및 계약 체결 법적 불가능</li></ul>
+    </div>
+  </div>
+
+  <!-- VERDICT -->
+  <div class="sec" style="margin-bottom:12px;">
+    <span class="sec-num">VERDICT</span>
+    <span class="sec-title">최종 평가</span>
+  </div>
+
+  <div class="verdict-card">
+    <div class="vc-left">
+      <div class="vc-label">L-Camp Vietnam 2026 최종 평가</div>
+      <div class="vc-score-line">
+        <span class="vc-score">10</span>
+        <span class="vc-denom">/ 30</span>
+      </div>
+      <div class="vc-verdict">탈락</div>
+      <p class="vc-text">Pulse AI Labs는 쿠키 없는 실시간 개인화라는 시장 수요가 있는 문제를 다루나, 회사의 실재성 자체가 검증되지 않았다. 싱가포르 법인 등록 증거가 없고, 창업자의 자가 보고 경력(Cox Automotive, Criteo)이 확인되지 않으며, 팀원이 1명을 제외하고 식별되지 않는다. IR Deck의 A/B 테스트 결과, 파일럿 고객, AWS 크레딧, 특허 출원 등 핵심 주장 모두 독립 검증 불가. 현재 상태는 컨셉 단계(Idea)로 판단되며, 실행 가능성 입증을 위해서는 법인 서류·제품 데모·고객 LOI·팀 구성 증빙이 필수적으로 요구된다.</p>
+    </div>
+    <div class="vc-right">
+      <ul class="vc-breakdown">
+        <li><span>A. 시장 매력도</span><span class="vc-pts">2 / 5</span></li>
+        <li><span>B. 비즈니스 우수성</span><span class="vc-pts">1 / 5</span></li>
+        <li><span>C. 사회적 가치</span><span class="vc-pts">3 / 5</span></li>
+        <li><span>D. 팀 역량</span><span class="vc-pts">1 / 5</span></li>
+        <li><span>E. 롯데 PoC 적합성</span><span class="vc-pts">3 / 10</span></li>
+        <li style="border-top:1px solid rgba(255,255,255,0.3);margin-top:4px;padding-top:8px;font-weight:700;"><span>합계</span><span class="vc-pts">10 / 30</span></li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span>Pulse AI Labs Pte. Ltd. · L-Camp Vietnam 2026 평가 리포트</span>
+  <span>평가 기준일 2026-06-02 · Confidential · Lotte Ventures</span>
+</footer>
+
+<script>
+  function toggleDeep(hd) {
+    const body = hd.nextElementSibling;
+    const arrow = hd.querySelector('.deep-arrow');
+    const open = body.classList.toggle('open');
+    arrow.style.transform = open ? 'rotate(180deg)' : '';
+  }
+</script>
+</body>
+</html>

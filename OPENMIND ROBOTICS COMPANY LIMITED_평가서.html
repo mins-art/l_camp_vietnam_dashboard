@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPENMIND ROBOTICS COMPANY LIMITED — L-Camp Vietnam 2026 평가 리포트</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4ef; --card: #fff; --ink: #1c1c1c; --ink2: #444; --ink3: #888;
+    --border: #e4e2db; --green: #2d7a5f; --green-bg: #eaf4ef;
+    --amber: #b86b00; --amber-bg: #fef3e2; --red: #b83232; --red-bg: #fdecea;
+    --blue: #2563a8; --blue-bg: #eaf0fb; --lotte: #e60012; --lotte-bg: #fdecea;
+    --radius: 10px; --shadow: 0 1px 6px rgba(0,0,0,0.07);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans KR', sans-serif; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.7; }
+
+  /* TOPBAR */
+  .topbar { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 40px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
+  .topbar-left { display: flex; align-items: center; gap: 16px; }
+  .topbar-back { font-size: 12px; color: var(--ink3); cursor: pointer; }
+  .topbar-sep { color: var(--border); }
+  .topbar-title { font-size: 13px; font-weight: 600; }
+  .topbar-right { display: flex; gap: 10px; }
+  .btn { font-size: 12px; font-family: 'IBM Plex Mono', monospace; padding: 6px 16px; border-radius: 6px; border: 1px solid var(--border); background: var(--card); color: var(--ink2); cursor: pointer; }
+  .btn:hover { background: var(--bg); }
+  .btn-lotte { background: var(--lotte); color: #fff; border-color: var(--lotte); }
+  .btn-lotte:hover { background: #c4000f; }
+
+  /* HERO */
+  .hero { background: var(--card); border-bottom: 1px solid var(--border); padding: 36px 40px 0; }
+  .hero-inner { max-width: 960px; margin: 0 auto; }
+  .hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+  .hero-left { flex: 1; min-width: 260px; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .etag { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; }
+  .et-loc { background: var(--blue-bg); color: var(--blue); }
+  .et-ind { background: var(--amber-bg); color: var(--amber); }
+  .et-lotte { background: var(--lotte-bg); color: var(--lotte); }
+  .hero-name { font-size: 28px; font-weight: 700; line-height: 1.15; margin-bottom: 4px; }
+  .hero-sub { font-size: 13px; color: var(--ink3); margin-bottom: 10px; }
+  .hero-stage { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; background: #f0f0ee; color: #666; margin-bottom: 14px; }
+  .hero-desc { font-size: 13.5px; line-height: 1.75; color: var(--ink2); max-width: 560px; border-left: 3px solid var(--lotte); padding-left: 14px; }
+  .hero-assumption { margin-top: 14px; background: #fffbeb; border: 1px solid #f5e09a; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #92600a; max-width: 560px; }
+  .hero-assumption-label { font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #b86b00; display: block; margin-bottom: 3px; }
+  .hero-right { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; }
+  .result-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .rpill { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; padding: 6px 16px; border-radius: 20px; letter-spacing: 0.5px; }
+  .rpill-top { background: var(--lotte); color: #fff; }
+  .rpill-mid { background: var(--amber-bg); color: var(--amber); }
+  .rpill-out { background: #f0f0ee; color: #999; }
+  .rpill-ir-ok      { background: #eaf4ef; color: #2d7a5f; cursor: default; }
+  .rpill-ir-partial { background: #fef3e2; color: #b86b00; cursor: default; }
+  .rpill-ir-fail    { background: #f0f0ee; color: #999;    cursor: default; }
+  .rpill-ir-none    { background: #f0f0ee; color: #bbb;    cursor: default; }
+  .score-display { text-align: right; }
+  .score-big { font-family: 'IBM Plex Mono', monospace; font-size: 52px; font-weight: 600; color: var(--lotte); line-height: 1; }
+  .score-denom { font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: var(--ink3); }
+  .score-label { font-size: 11px; color: var(--ink3); margin-top: 4px; }
+  .hero-kpis { display: flex; gap: 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .kpi { flex: 1; min-width: 140px; padding: 16px 20px; border-right: 1px solid var(--border); }
+  .kpi:last-child { border-right: none; }
+  .kpi-label { font-size: 10px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.8px; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  .kpi-val { font-family: 'IBM Plex Mono', monospace; font-size: 18px; font-weight: 600; color: var(--ink); line-height: 1.1; }
+  .kpi-desc { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+
+  /* LAYOUT */
+  .main { max-width: 960px; margin: 0 auto; padding: 32px 40px 80px; }
+  .sec { display: flex; align-items: center; gap: 12px; margin: 40px 0 16px; }
+  .sec-num { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 600; background: var(--ink); color: #fff; padding: 3px 9px; border-radius: 4px; letter-spacing: 1px; }
+  .sec-title { font-size: 15px; font-weight: 700; }
+  .sec-badge { margin-left: auto; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; padding: 4px 14px; border-radius: 20px; }
+  .sb-lotte { background: var(--lotte-bg); color: var(--lotte); }
+
+  /* SCORECARD */
+  .sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sc-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+  .sc-card.highlight { border-color: var(--lotte); border-width: 2px; }
+  .sc-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .sc-label { font-size: 11px; font-family: 'IBM Plex Mono', monospace; color: var(--ink3); margin-bottom: 4px; }
+  .sc-name { font-size: 14px; font-weight: 700; }
+  .sc-name.lotte-name { color: var(--lotte); }
+  .sc-score { font-family: 'IBM Plex Mono', monospace; font-size: 22px; font-weight: 600; line-height: 1; }
+  .sc-score.h { color: var(--green); }
+  .sc-score.m { color: var(--amber); }
+  .sc-score.l { color: var(--red); }
+  .sc-grade { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+  .grade-h { background: var(--green-bg); color: var(--green); }
+  .grade-m { background: var(--amber-bg); color: var(--amber); }
+  .grade-l { background: var(--red-bg); color: var(--red); }
+  .sc-comment { font-size: 12.5px; color: var(--ink2); line-height: 1.7; }
+  .sc-full { grid-column: 1 / -1; }
+  .sc-summary { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; box-shadow: var(--shadow); }
+  .ss-label { font-size: 13px; font-weight: 600; }
+  .ss-sub { font-size: 12px; color: var(--ink3); margin-top: 2px; }
+  .ss-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .ss-score { font-family: 'IBM Plex Mono', monospace; font-size: 32px; font-weight: 600; color: var(--lotte); }
+  .ss-denom { font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: var(--ink3); }
+  .ss-verdict { font-size: 13px; font-weight: 600; padding: 6px 16px; border-radius: 20px; }
+  .sv-top { background: var(--lotte); color: #fff; }
+  .sv-mid { background: var(--amber-bg); color: var(--amber); }
+  .sv-out { background: #f0f0ee; color: #999; }
+
+  /* LOTTE PoC BOX */
+  .poc-box { background: var(--card); border: 2px solid var(--lotte); border-radius: var(--radius); padding: 20px 24px; box-shadow: var(--shadow); margin-bottom: 10px; }
+  .poc-box-title { font-size: 12px; font-family: 'IBM Plex Mono', monospace; font-weight: 700; color: var(--lotte); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+  .poc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .poc-item .poc-label { font-size: 10px; font-family: 'IBM Plex Mono', monospace; color: var(--ink3); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .poc-item .poc-val { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+  .poc-full { grid-column: 1 / -1; }
+
+  /* SWOT */
+  .swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .swot-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+  .swot-title { font-size: 13px; font-weight: 700; margin-bottom: 12px; }
+  .swot-title.s { color: var(--green); } .swot-title.w { color: var(--amber); }
+  .swot-title.o { color: var(--blue); } .swot-title.t { color: var(--red); }
+  .swot-list { list-style: none; padding: 0; }
+  .swot-list li { font-size: 12.5px; color: var(--ink2); padding: 5px 0 5px 18px; position: relative; line-height: 1.6; border-bottom: 1px solid var(--border); }
+  .swot-list li:last-child { border-bottom: none; }
+  .swot-list li::before { position: absolute; left: 0; font-weight: 700; }
+  .swot-list.s li::before { content: '✓'; color: var(--green); }
+  .swot-list.w li::before { content: '–'; color: var(--amber); }
+  .swot-list.o li::before { content: '↗'; color: var(--blue); }
+  .swot-list.t li::before { content: '!'; color: var(--red); }
+
+  /* RISK TABLE */
+  .risk-table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .risk-table th { background: #fafaf7; padding: 10px 16px; text-align: left; font-size: 11px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); border-bottom: 1px solid var(--border); }
+  .risk-table td { padding: 11px 16px; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--ink2); }
+  .risk-table tr:last-child td { border-bottom: none; }
+  .rpill-sm { display: inline-block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 10px; letter-spacing: 0.5px; }
+  .rp-h { background: var(--red-bg); color: var(--red); }
+  .rp-m { background: var(--amber-bg); color: var(--amber); }
+  .rp-l { background: var(--green-bg); color: var(--green); }
+
+  /* DEEP DIVE */
+  .biz-type-badges { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .biz-badge { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 1px; padding: 4px 12px; border-radius: 20px; }
+  .biz-badge.active { background: var(--green-bg); color: var(--green); }
+  .biz-badge.inactive { background: #f0f0ee; color: #999; }
+  .deep-category-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--green); padding: 10px 0 8px; border-bottom: 2px solid var(--green); margin-bottom: 12px; }
+  .deep-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 10px; box-shadow: var(--shadow); overflow: hidden; }
+  .deep-hd { padding: 14px 20px; background: #fafaf7; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; cursor: pointer; user-select: none; }
+  .deep-hd:hover { background: #f2f1ec; }
+  .deep-num { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink3); }
+  .deep-title { font-size: 13px; font-weight: 600; flex: 1; }
+  .dvtag { font-size: 11px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; padding: 3px 10px; border-radius: 4px; letter-spacing: 0.5px; }
+  .dv-g { background: var(--green-bg); color: var(--green); }
+  .dv-a { background: var(--amber-bg); color: var(--amber); }
+  .dv-r { background: var(--red-bg); color: var(--red); }
+  .deep-arrow { font-size: 12px; color: var(--ink3); transition: transform 0.2s; }
+  .deep-body { padding: 16px 20px; font-size: 12.5px; line-height: 1.8; color: var(--ink2); display: none; }
+  .deep-body.open { display: block; }
+
+  /* VERDICT */
+  .verdict-card { background: var(--lotte); color: #fff; border-radius: var(--radius); padding: 28px 32px; margin-top: 4px; display: flex; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  .vc-left { flex: 1; min-width: 260px; }
+  .vc-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 8px; }
+  .vc-score-line { display: flex; align-items: baseline; gap: 6px; margin-bottom: 10px; }
+  .vc-score { font-family: 'IBM Plex Mono', monospace; font-size: 48px; font-weight: 600; line-height: 1; }
+  .vc-denom { font-family: 'IBM Plex Mono', monospace; font-size: 18px; color: rgba(255,255,255,0.5); }
+  .vc-verdict { font-size: 14px; font-weight: 600; background: rgba(255,255,255,0.15); display: inline-block; padding: 6px 16px; border-radius: 20px; margin-bottom: 14px; }
+  .vc-text { font-size: 13px; line-height: 1.8; color: rgba(255,255,255,0.85); }
+  .vc-right { min-width: 200px; }
+  .vc-breakdown { list-style: none; padding: 0; }
+  .vc-breakdown li { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 12.5px; color: rgba(255,255,255,0.8); }
+  .vc-breakdown li:last-child { border-bottom: none; }
+  .vc-pts { font-family: 'IBM Plex Mono', monospace; font-size: 13px; font-weight: 600; color: #fff; }
+
+  /* TEAM RESEARCH */
+  .team-research-notice { background: var(--amber-bg); border: 1px solid var(--amber); border-radius: 8px; padding: 12px 18px; font-size: 13px; color: var(--amber); margin-bottom: 12px; }
+  .team-overall-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .toc-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+  .toc-title { font-size: 14px; font-weight: 700; }
+  .toc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  .toc-item { background: #fafaf7; border-radius: 6px; padding: 10px 14px; }
+  .toc-full { grid-column: 1 / -1; }
+  .toc-label { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px; }
+  .toc-val { font-size: 12.5px; color: var(--ink2); line-height: 1.6; }
+  .toc-queries { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--ink3); border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
+  .member-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .member-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
+  .member-name { font-size: 15px; font-weight: 700; }
+  .member-role { font-size: 12px; color: var(--ink3); margin-top: 2px; }
+  .member-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .linkedin-link { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0077b5; background: #eaf4fb; padding: 3px 10px; border-radius: 4px; text-decoration: none; font-weight: 600; }
+  .linkedin-found { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #0077b5; background: #eaf4fb; padding: 3px 10px; border-radius: 4px; }
+  .linkedin-none { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink3); background: #f0f0ee; padding: 3px 10px; border-radius: 4px; }
+  .member-flags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .flag-item { font-size: 11px; background: var(--red-bg); color: var(--red); padding: 3px 10px; border-radius: 4px; }
+  .member-achv { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .achv-item { font-size: 11px; background: var(--green-bg); color: var(--green); padding: 3px 10px; border-radius: 4px; }
+  .prev-startups { font-size: 12px; color: var(--blue); background: var(--blue-bg); padding: 5px 12px; border-radius: 4px; margin-bottom: 10px; }
+  .ps-label { font-weight: 600; }
+  .member-section-title { font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink3); margin: 12px 0 6px; }
+  .member-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 6px; }
+  .member-table th { background: #fafaf7; padding: 7px 10px; text-align: left; font-size: 10px; font-family: 'IBM Plex Mono', monospace; letter-spacing: 1px; text-transform: uppercase; color: var(--ink3); border-bottom: 1px solid var(--border); }
+  .member-table td { padding: 7px 10px; border-bottom: 1px solid var(--border); color: var(--ink2); line-height: 1.5; }
+  .member-table tr:last-child td { border-bottom: none; }
+  .member-assessment { background: #fafaf7; border-radius: 6px; padding: 12px 14px; margin-top: 10px; font-size: 12.5px; line-height: 1.7; color: var(--ink2); }
+  .ma-domain { margin-bottom: 6px; }
+  .ma-overall { color: var(--ink); }
+
+  /* FOOTER */
+  .footer { max-width: 960px; margin: 0 auto; padding: 20px 40px 40px; display: flex; justify-content: space-between; border-top: 1px solid var(--border); font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--ink3); }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-left">
+    <span class="topbar-back" onclick="window.location.href='dashboard.html'">← 대시보드</span>
+    <span class="topbar-sep">/</span>
+    <span class="topbar-title">OPENMIND ROBOTICS COMPANY LIMITED</span>
+  </div>
+  <div class="topbar-right">
+    <button class="btn" onclick="window.print()">PDF 저장</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="hero-left">
+        <div class="hero-eyebrow">
+          <span class="etag et-loc">Vietnam, Ho Chi Minh City</span>
+          <span class="etag et-ind">Robotics / Physical AI</span>
+          <span class="etag et-lotte">L-Camp Vietnam 2026</span>
+        </div>
+        <div class="hero-name">OPENMIND ROBOTICS COMPANY LIMITED</div>
+        <div class="hero-sub">설립 2026 · https://www.openmindrobotics.com/</div>
+        <span class="hero-stage">Pre-seed</span>
+        <p class="hero-desc">물류 및 제조 현장의 산업용 로봇들이 복잡하고 구조화되지 않은 작업 환경에서 자율적으로 물체를 인식·파지·배치하지 못하는 문제를 겪고 있다. OPENMIND ROBOTICS는 3D 비전과 AI 기반 동작 계획을 결합한 범용 로봇 제어 시스템 'OM-Brain'을 통해, 서로 다른 로봇 플랫폼에서 작동 가능한 Embodied AI 솔루션을 제공하며 SaaS 라이선스 및 하드웨어 통합 수수료로 수익을 창출한다.</p>
+        <div class="hero-assumption">
+          <span class="hero-assumption-label">⚠ 핵심 미검증 가정</span>
+          OM-Brain이 실제 산업 환경의 비정형 물류·제조 작업에서 기존 자동화 솔루션 대비 경제성과 정확도에서 우월하다는 주장이 고객사 실증을 통해 검증되지 않았다.
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="result-pills">
+          <span class="rpill rpill-out">✕ 탈락</span>
+          <span class="rpill rpill-ir-ok">📄 IR Deck 반영됨</span>
+        </div>
+        <div class="score-display">
+          <span class="score-big">13</span><span class="score-denom"> / 30</span>
+          <div class="score-label">L-Camp 평가 점수</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-kpis">
+      <div class="kpi"><div class="kpi-val">$0</div><div class="kpi-desc">2024~2025년 매출 없음, Pre-revenue 단계</div></div>
+<div class="kpi"><div class="kpi-val">2개 협의 중</div><div class="kpi-desc">구체적 고객명·계약 조건 미공개 [미확인]</div></div>
+<div class="kpi"><div class="kpi-val">Qualcomm Top 28</div><div class="kpi-desc">2026 Qualcomm Innovation Challenge 상위 28팀 선정</div></div>
+<div class="kpi"><div class="kpi-val">$1M</div><div class="kpi-desc">Pre-seed/Seed 라운드 목표, 집행 내역 없음</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+
+  <!-- SCORECARD -->
+  <div class="sec">
+    <span class="sec-num">STEP 01</span>
+    <span class="sec-title">평가 스코어카드</span>
+    <span class="sec-badge sb-lotte">탈락</span>
+  </div>
+
+  <div class="sc-grid">
+    <div class="sc-card"><div class="sc-top"><div class="sc-name">A. 시장 매력도 및 확장 가능성</div><div class="sc-score l">2<span style="font-size:14px;color:var(--ink3);">/5</span></div></div><div class="sc-grade grade-l">하</div><div class="sc-comment">글로벌 산업용 로봇 시장 규모(Fortune Business Insights)는 인용되나, 베트남 또는 동남아 SAM/SOM 세분화 없음 [미확인]. Vietnam Logistics Business Association 출처 언급만으로는 시장 침투 가능성 불분명. 경쟁사 분석 부재—Sereact, Covariant 등 글로벌 AI 로보틱스 기업 대비 차별점 미제시. 확장 전략은 '범용 브레인'이라는 비전만 서술, 구체적 고객 확보 로드맵 없음. IR 자료는 기술 데모 중심이며 시장 진입 및 확장 가능성에 대한 근거 부족.</div></div>
+<div class="sc-card"><div class="sc-top"><div class="sc-name">B. 비즈니스 우수성 및 투자 적합성</div><div class="sc-score l">2<span style="font-size:14px;color:var(--ink3);">/5</span></div></div><div class="sc-grade grade-l">하</div><div class="sc-comment">문제(비정형 환경 자동화), 솔루션(OM-Brain), 타겟(물류·제조)은 명시되나 수익 모델이 불명확 [미확인]. IR 자료에 가격 책정, 계약 구조, 단위 경제성 언급 없음. 매출 $0, 고객 협의 2건이지만 LOI·계약서 등 구체적 증빙 부재 [미확인]. 투자 유치 이력 없음, $1M 목표는 Pre-seed 단계로 적절하나 투자 적합성 판단 근거 부족. 롯데벤처스 펀드 투자 적합성은 PoC 아이디어가 일반적 수준이어서 제한적.</div></div>
+<div class="sc-card"><div class="sc-top"><div class="sc-name">C. 사회적 가치</div><div class="sc-score m">3<span style="font-size:14px;color:var(--ink3);">/5</span></div></div><div class="sc-grade grade-m">중</div><div class="sc-comment">사회문제 정의(에너지 소비 절감, 작업장 안전)와 솔루션의 연결은 설명되었으나, 임팩트의 규모·깊이·지속성에 대한 정량적 근거 없음 [부분 확인]. '탄소 발자국 감소', '산업재해 완화'는 방향성으로 타당하나 실증 데이터 부재. PoC를 통한 검증 계획은 언급되었으나 아직 미실행. ESG 서술은 일반론 수준—롯데 물류 생태계 내 지속가능성 개선 가능성은 있으나 현 단계에서 확인 불가.</div></div>
+<div class="sc-card"><div class="sc-top"><div class="sc-name">D. 팀 역량 및 실행 기반</div><div class="sc-score l">2<span style="font-size:14px;color:var(--ink3);">/5</span></div></div><div class="sc-grade grade-l">하</div><div class="sc-comment">**팀 검증 결과 심각한 신뢰성 문제 발견. (1) CTO Bien Minh Tri: 독일 Karlsruhe 대학 석사, Sereact·Bosch·Pepperl+Fuchs 경력, Vietnamese-German Univ. 현직 강사 등 개인 이력은 우수하나 [확인], **본 회사와의 연결 고리가 전혀 발견되지 않음 [미확인]**—회사 웹사이트·LinkedIn·공개 자료 어디에도 그가 OPENMIND ROBOTICS 창업자임을 입증하는 증거 없음. 현재 대학 전임 강사로 근무 중이어서 풀타임 창업 몰입 여부 의문. (2) CFO Tran Thi Diem My: 자칭 Entobel $33M 펀딩 주도, 13년 금융 경력이나 **Entobel 팀·투자 발표문 어디에도 그녀의 이름 없음 [미확인—중대한 허위 가능성]**. 동명이인 다수 존재로 신원 특정 불가. (3) COO Truong Quoc Dat: 자칭 20년 경력, 한국·말레이시아·베트남 프로젝트 관리 경험이나 **10개 이상의 동명이인 프로필 중 해당 인물 특정 불가 [미확인]**, 가장 유력한 프로필은 최근 졸업한 컴퓨터공학 학생으로 20년 경력 주장과 모순. **전반적으로 자기보고 이력과 외부 검증 결과 간 심각한 불일치—팀 구성의 진실성 자체가 의심됨.**</div></div>
+    <!-- E항목: 전체 너비 -->
+    <div class="sc-card sc-full highlight">
+      <div class="sc-label">E · 롯데 PoC 적합성 (10점)</div>
+      <div class="sc-top">
+        <div class="sc-name lotte-name">롯데 PoC 적합성</div>
+        <div>
+          <div class="sc-score l">4<span style="font-size:14px;color:var(--ink3);">/10</span></div>
+        </div>
+      </div>
+      <div class="sc-grade grade-m">중</div>
+      <div class="sc-comment">롯데 주요 사업분야(물류·AI) 부합 [확인]. 롯데글로벌로지스, 롯데마트/몰 연계 가능성은 있으나 PoC 아이디어가 다소 일반적—'멀티로봇 통합', 'AI 피킹 솔루션 배치'는 방향성만 제시, 롯데 특유의 인프라(예: 특정 물류센터 레이아웃, 롯데마트 냉장·상온 복합 SKU, 롯데이노베이트 AI 플랫폼 연동 등) 활용 방안 구체화 부족 [부분 확인]. 6개월 로드맵은 명시되었으나 롯데 측 리소스 투입 범위, 성과 측정 기준, 상용화 전환 조건 등 운영적 실행 가능성 불투명. 타 글로벌 로보틱스 솔루션과의 비교우위를 롯데 현장에서 어떻게 입증할지 불명확.</div>
+    </div>
+  </div>
+
+  <div class="sc-summary">
+    <div>
+      <div class="ss-label">종합 평가 점수</div>
+      <div class="ss-sub">A 2 + B 2 + C 3 + D 2 + E 4</div>
+    </div>
+    <div class="ss-right">
+      <div><span class="ss-score">13</span><span class="ss-denom"> / 30</span></div>
+      <span class="ss-verdict ss-verdict sv-out">탈락</span>
+    </div>
+  </div>
+
+  <!-- LOTTE PoC -->
+  <div class="sec">
+    <span class="sec-num">LOTTE</span>
+    <span class="sec-title">롯데 PoC 협업 정보</span>
+  </div>
+
+  <div class="poc-box">
+    <div class="poc-box-title">🏢 롯데 협업 정보</div>
+    <div class="poc-grid">
+      <div class="poc-item">
+        <div class="poc-label">연계 사업 영역</div>
+        <div class="poc-val">물류·공급망 (롯데글로벌로지스), AI·IT (롯데이노베이트)</div>
+      </div>
+      <div class="poc-item">
+        <div class="poc-label">협업 희망 계열사</div>
+        <div class="poc-val">롯데글로벌로지스, 롯데마트, 롯데몰, 롯데이노베이트</div>
+      </div>
+      <div class="poc-item poc-full">
+        <div class="poc-label">제안 PoC 아이디어</div>
+        <div class="poc-val">향후 6개월간 롯데몰/마트 및 롯데글로벌로지스 현장에 OM-Brain 기반 멀티로봇 통합 제어 및 AI 피킹 솔루션 파일럿 배치. 기존 자동화 대비 정확도·효율성 입증 목표.</div>
+      </div>
+      <div class="poc-item poc-full">
+        <div class="poc-label">ESG 임팩트 및 롯데 협업을 통한 임팩트 창출</div>
+        <div class="poc-val">Our solution addresses the "Environmental" and "Social" pillars of ESG by optimizing industrial efficiency and workforce safety. 
+By deploying AI-driven automation, we reduce energy consumption and waste in logistics, directly lowering the carbon footprint. Our system also helps mitigate workplace injuries by handling hazardous or repetitive tasks, allowing human workers to transition into higher-value roles.
+A PoC collaboration with LOTTE allows us to validate these impacts within a world-class retail and logistics ecosystem. By integrating our "universal brain" into LOTTE’s warehouses, we can measurably improve operational sustainability and employee well-being, creating a scalable blueprint for green, tech-forward logistics across Asia.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEAM DEEP RESEARCH -->
+  <div class="sec">
+    <span class="sec-num">RESEARCH</span>
+    <span class="sec-title">팀 딥리서치 — 창업자 및 핵심 멤버 배경 검증</span>
+  </div>
+
+  <div class="team-overall-card">
+  <div class="toc-header"><span class="toc-title">팀 종합 평가</span><span class="rpill-sm rp-h">핵심인물 의존도: 높음</span></div>
+  <div class="toc-grid">
+    <div class="toc-item"><div class="toc-label">도메인 커버리지</div><div class="toc-val">Technical side appears strong IF Bien Minh Tri is actually involved (unverified). Finance and operations sides have SEVERE credibility issues with unverifiable claims. Current team composition creates significant execution risk - even if technical founder is legitimate, cannot verify business/operations capability.</div></div>
+    <div class="toc-item"><div class="toc-label">팀 완성도</div><div class="toc-val">Incomplete and unverified. On paper presents 'tech + finance + operations' triumvirate, but in reality: (1) CTO involvement unverified despite strong individual credentials, (2) CFO's claimed track record cannot be verified - major red flag on $33M Entobel claim, (3) COO cannot even be identified among multiple profiles. Critical gaps in verifiable business execution capability.</div></div>
+    <div class="toc-item toc-full"><div class="toc-label">신뢰도 평가</div><div class="toc-val">LOW TO MODERATE CREDIBILITY. Bien Minh Tri has strong, independently verifiable robotics credentials (Sereact, Bosch, Pepperl+Fuchs, VGU), BUT no evidence links him to this company. Tran Thi Diem My's finance claims cannot be verified and appear potentially fabricated - no connection to Entobel found. Truong Quoc Dat cannot be identified. Company website provides no team information. NO EVIDENCE found linking any of these individuals to OPENMIND ROBOTICS COMPANY LIMITED.</div></div>
+    <div class="toc-item toc-full" style="background:var(--red-bg);border-radius:6px;padding:10px 14px;"><div class="toc-label" style="color:var(--red);">⚠ 핵심 취약점</div><div class="toc-val" style="color:var(--red);font-weight:600;">VERIFICATION AND TRANSPARENCY. This is not about skill gaps - it's about fundamental credibility. Cannot verify: (1) that these individuals are actually founders of this company, (2) CFO's claimed Entobel/$33M fundraising experience, (3) COO's identity and claimed 20+ years experience. The self-reported backgrounds provided by the 'primary contact' contain specific, impressive claims that should be easily verifiable but are not. This creates serious concerns about truthfulness of representations.</div></div>
+  </div>
+  <div class="toc-queries">검색 쿼리: Bien Minh Tri LinkedIn · Tran Thi Diem My LinkedIn · Truong Quoc Dat LinkedIn · Bien Minh Tri Vietnamese-German University robotics Sereact · Tran Thi Diem My Entobel finance $33M funding · Truong Quoc Dat project management Korea Malaysia Vietnam</div>
+</div><div class="member-card">
+  <div class="member-header">
+    <div class="member-info"><div class="member-name">Bien Minh Tri (Mr.)</div><div class="member-role">Co-Founder / CTO (Technical Lead - Autonomous Robotics & AI/ML)</div></div>
+    <div class="member-meta"><a href="https://www.linkedin.com/in/tri-bien-minh/" target="_blank" class="linkedin-link">LinkedIn ↗</a><span class="sc-grade grade-h" style="margin-left:8px;">Domain: High</span></div>
+  </div><div class='member-flags'><span class='flag-item'>⚑ Currently employed full-time as lecturer at Vietnamese-German University - potential time commitment conflict with startup</span><span class='flag-item'>⚑ Company website (openmindrobotics.com) has no team information or founder details visible</span><span class='flag-item'>⚑ No public evidence linking Bien Minh Tri directly to OPENMIND ROBOTICS COMPANY LIMITED</span><span class='flag-item'>⚑ Unclear if this is full-time commitment or side project</span></div><div class="member-section-title">학력</div><table class="member-table"><thead><tr><th>학위/전공</th><th>기관</th><th>연도</th><th>검증</th></tr></thead><tbody><tr><td>Master's/Mechatronics System and Sensor Technology</td><td>Karlsruhe University of Applied Sciences, Germany</td><td>2014-2017 (graduated 2017)</td><td style="font-size:10px;color:var(--ink3);">[Verified]</td></tr><tr><td>Bachelor's (inferred)/Robotics/Mechatronics</td><td>Vietnamese university (specific institution not confirmed)</td><td>~2012 (12 years ago from 2024)</td><td style="font-size:10px;color:var(--ink3);">[Partially Verified]</td></tr></tbody></table><div class="member-section-title">경력</div><table class="member-table"><thead><tr><th>회사</th><th>직책</th><th>기간</th><th>비고</th><th>검증</th></tr></thead><tbody><tr><td>Vietnamese-German University</td><td>Lecturer/Robotics Lab Engineer (currently teaching)</td><td>Current (as of 2026)</td><td style="font-size:11px;">Supervises Mechatronics students, team won 2nd Prize at AMBA 2026. Research focuses on Digital Twin, Computer Vision, and Machine Learning for robotics</td><td style="font-size:10px;color:var(--ink3);">[Verified]</td></tr><tr><td>Sereact (Stuttgart, Germany)</td><td>Robotics Software Engineer</td><td>Previously worked (company raised €25M Series A)</td><td style="font-size:11px;">Designed hardware/software interfaces for industrial robots, motion planning and control systems. Sereact is an AI robotics company focusing on Vision Language Action Models</td><td style="font-size:10px;color:var(--ink3);">[Verified]</td></tr><tr><td>Robert Bosch Engineering and Business Solutions Vietnam</td><td>Robotics Engineer/Developer</td><td>Prior to Sereact</td><td style="font-size:11px;">Part of career progression in robotics industry</td><td style="font-size:10px;color:var(--ink3);">[Verified]</td></tr><tr><td>Pepperl+Fuchs</td><td>Robotics-related position</td><td>Prior to Vietnamese-German University</td><td style="font-size:11px;">Industrial sensor and automation company</td><td style="font-size:10px;color:var(--ink3);">[Verified]</td></tr></tbody></table><div class="member-assessment"><div class="ma-domain"><strong>도메인 연관성:</strong> Exceptional fit for industrial robotics. 10+ years of hands-on robotics experience spanning academic research, industrial automation (Bosch, Pepperl+Fuchs), and cutting-edge AI robotics (Sereact). Double Master's in Mechatronics from reputable German institution. Current academic position demonstrates thought leadership. Led university teams to consecutive ABU Robocon successes, showing team leadership. Expertise in Digital Twins, Computer Vision, and Motion Planning directly aligns with company's stated focus on picking/placing solutions.</div><div class="ma-overall"><strong>종합 평가:</strong> Strong technical credibility with impressive robotics background spanning academia, German industrial leaders, and AI robotics startups. However, critical verification gap: no direct evidence found linking him to OPENMIND ROBOTICS COMPANY LIMITED. Current full-time academic position raises questions about commitment level.</div></div></div><div class="member-card">
+  <div class="member-header">
+    <div class="member-info"><div class="member-name">Tran Thi Diem My (Ms.)</div><div class="member-role">Co-Founder / CFO (Finance & Fundraising Lead)</div></div>
+    <div class="member-meta"><a href="https://www.linkedin.com/in/tran-thi-diem-my-b55aab209/" target="_blank" class="linkedin-link">LinkedIn ↗</a><span class="sc-grade grade-m" style="margin-left:8px;">Domain: Medium</span></div>
+  </div><div class='member-flags'><span class='flag-item'>⚑ CRITICAL: Cannot verify any connection to Entobel despite extensive search of Entobel team, funding announcements, and company profiles</span><span class='flag-item'>⚑ CRITICAL: Multiple different LinkedIn profiles with name 'Tran Thi Diem My' in Vietnam - identity verification impossible</span><span class='flag-item'>⚑ CRITICAL: No verifiable track record in finance or fundraising found</span><span class='flag-item'>⚑ LinkedIn profile found shows 'Finance Director, Corporate Financial Advisor' but no company affiliation or history visible</span><span class='flag-item'>⚑ No public evidence linking her to OPENMIND ROBOTICS COMPANY LIMITED</span><span class='flag-item'>⚑ Entobel founders are confirmed as Gaetan Crielaard and Alexandre de Caters (both Belgian) - no mention of Vietnamese finance team member</span><span class='flag-item'>⚑ Profile appears to be very minimal with limited information</span><span class='flag-item'>⚑ Cannot confirm educational background</span></div><div class="member-section-title">학력</div><table class="member-table"><thead><tr><th>학위/전공</th><th>기관</th><th>연도</th><th>검증</th></tr></thead><tbody><tr><td>Not specified/Finance/Business (inferred from career)</td><td>UTE HCMc mentioned in one profile, but unclear if same person</td><td>Unknown</td><td style="font-size:10px;color:var(--ink3);">[Unverified]</td></tr></tbody></table><div class="member-section-title">경력</div><table class="member-table"><thead><tr><th>회사</th><th>직책</th><th>기간</th><th>비고</th><th>검증</th></tr></thead><tbody><tr><td>Entobel</td><td>Finance professional (claimed: secured $33M funding)</td><td>Self-reported: 13+ years finance experience</td><td style="font-size:11px;">Entobel raised $31.1M-$33.3M total funding (Series B in 2023, additional $30M in 2025). Company is Singapore-based insect-based feed manufacturer operating in Vietnam. NO VERIFICATION FOUND linking Tran Thi Diem My to Entobel in any search results.</td><td style="font-size:10px;color:var(--ink3);">[Unverified - Major Red Flag]</td></tr><tr><td>Multiple profiles found</td><td>Finance Director, Corporate Financial Advisor (from one LinkedIn profile)</td><td>Unknown</td><td style="font-size:11px;">Multiple LinkedIn profiles exist with same/similar names, making verification extremely difficult</td><td style="font-size:10px;color:var(--ink3);">[Unverified]</td></tr></tbody></table><div class="member-assessment"><div class="ma-domain"><strong>도메인 연관성:</strong> If claims are accurate, 13 years of finance experience and track record raising $33M would be highly relevant for startup CFO role. However, cannot verify finance domain expertise or fundraising claims. Finance background (if verified) would complement technical co-founder but provides no robotics industry knowledge.</div><div class="ma-overall"><strong>종합 평가:</strong> SIGNIFICANT CREDIBILITY CONCERNS. Cannot verify claimed Entobel experience or $33M fundraising achievement despite extensive search. Multiple profiles with same name create identity confusion. No verifiable finance track record found. This represents a major due diligence red flag.</div></div></div><div class="member-card">
+  <div class="member-header">
+    <div class="member-info"><div class="member-name">Truong Quoc Dat (Mr.)</div><div class="member-role">Co-Founder / COO (Operations & Market Development Lead)</div></div>
+    <div class="member-meta"><a href="https://www.linkedin.com/in/truong-quoc-dat/ (appears to be a different person - Computer Science/AI student)" target="_blank" class="linkedin-link">LinkedIn ↗</a><span class="sc-grade grade-l" style="margin-left:8px;">Domain: Low</span></div>
+  </div><div class='member-flags'><span class='flag-item'>⚑ CRITICAL: Cannot identify correct person - 10+ LinkedIn profiles with same/similar name</span><span class='flag-item'>⚑ CRITICAL: No verifiable track record in project management or operations</span><span class='flag-item'>⚑ CRITICAL: Cannot verify claimed 20+ years of experience</span><span class='flag-item'>⚑ CRITICAL: Cannot verify claimed international experience in Korea and Malaysia</span><span class='flag-item'>⚑ No public evidence linking any Truong Quoc Dat to OPENMIND ROBOTICS COMPANY LIMITED</span><span class='flag-item'>⚑ Most likely profile found is a recent computer science graduate - completely inconsistent with '20+ years experience' claim</span><span class='flag-item'>⚑ No evidence of project management credentials, factory construction experience, or market development background</span></div><div class="member-section-title">학력</div><table class="member-table"><thead><tr><th>학위/전공</th><th>기관</th><th>연도</th><th>검증</th></tr></thead><tbody><tr><td>Bachelor's (appears to be recent graduate based on profile)/Computer Science/Data relevant and Blockchain</td><td>Vietnam National University, HCMC</td><td>Recent graduate (Valedictorian, GPA 9.52/10)</td><td style="font-size:10px;color:var(--ink3);">[Verified - but likely WRONG person]</td></tr></tbody></table><div class="member-section-title">경력</div><table class="member-table"><thead><tr><th>회사</th><th>직책</th><th>기간</th><th>비고</th><th>검증</th></tr></thead><tbody><tr><td>Multiple different profiles found</td><td>Various: Market Development Project Manager / Software Engineer / Other</td><td>Self-reported: 20+ years experience in project management, factory construction</td><td style="font-size:11px;">10+ different LinkedIn profiles found with name 'Truong Quoc Dat' or 'Dat Truong Quoc' including: software engineers, project managers, accounting professionals, students. Impossible to identify correct person.</td><td style="font-size:10px;color:var(--ink3);">[Unverified - Cannot identify correct individual]</td></tr></tbody></table><div class="member-assessment"><div class="ma-domain"><strong>도메인 연관성:</strong> Cannot assess - unable to identify and verify the correct individual. If claims of 20+ years in project management and factory construction across Korea, Malaysia, and Vietnam are accurate, would be highly relevant for scaling industrial robotics operations. However, zero verification possible.</div><div class="ma-overall"><strong>종합 평가:</strong> SEVERE VERIFICATION FAILURE. Cannot identify the correct individual among many profiles with same name. No evidence supporting 20+ years of experience claim. No verifiable operations or project management background. Represents major due diligence concern.</div></div></div>
+
+  <!-- RISK -->
+  <div class="sec">
+    <span class="sec-num">ANALYSIS</span>
+    <span class="sec-title">리스크 평가</span>
+  </div>
+
+  <table class="risk-table">
+    <thead><tr><th>리스크 항목</th><th>수준</th><th>비고</th></tr></thead>
+    <tbody><tr><td>팀 구성 및 이력 진실성</td><td><span class="rpill-sm rp-h">높음</span></td><td>외부 검증 결과 자기보고 이력과 심각한 불일치. CFO·COO 경력 미확인, CTO와 회사 연결 고리 없음. 신뢰성 자체에 중대한 의문.</td></tr>
+<tr><td>시장 검증 부재</td><td><span class="rpill-sm rp-h">높음</span></td><td>매출 $0, 고객 협의 2건도 LOI·계약 등 증빙 없음. 기술이 실제 산업 현장에서 작동하고 경제성을 갖춘다는 가정 미검증.</td></tr>
+<tr><td>경쟁 우위 불분명</td><td><span class="rpill-sm rp-h">높음</span></td><td>Sereact 등 글로벌 플레이어 대비 차별점 미제시. '범용 브레인'은 비전일 뿐 실증된 기술 우월성 없음.</td></tr>
+<tr><td>자금 조달 불확실성</td><td><span class="rpill-sm rp-m">중간</span></td><td>$1M 목표이나 투자 유치 이력 없음. 팀 신뢰성 문제로 투자자 확보 난항 예상.</td></tr></tbody>
+  </table>
+
+  <!-- DEEP DIVE -->
+  <div class="sec">
+    <span class="sec-num">ANALYSIS</span>
+    <span class="sec-title">사업 유형별 핵심 평가 항목</span>
+  </div>
+
+  <div class="biz-type-badges"><span class="biz-badge active">✓ 기술 기반</span>
+<span class="biz-badge inactive">– 플랫폼</span>
+<span class="biz-badge inactive">– 제조/하드웨어</span>
+<span class="biz-badge active">✓ SaaS/소프트웨어</span>
+<span class="biz-badge inactive">– 커머스/브랜드</span>
+<span class="biz-badge inactive">– 헬스케어/바이오/웰니스</span>
+<span class="biz-badge inactive">– 물류/O2O</span>
+<span class="biz-badge inactive">– 기후테크/환경 솔루션</span>
+<span class="biz-badge inactive">– B2G/공공 교육 사회 서비스</span></div>
+
+  <div class="deep-category-label">Category B — 하드웨어/로보틱스 (통합형 B2B)</div>
+<div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">B-1</span><span class="deep-title">수익모델 구조 및 단위경제성</span><span class="dvtag dv-r">중대 부재</span><span class="deep-arrow">▾</span></div><div class="deep-body">SaaS 라이선스 + 하드웨어 통합 수수료를 수익원으로 제시했으나 구체적 가격 책정이 전무하다 [미확인]. 산업용 로보틱스는 CapEx 모델과 OpEx 모델 간 고객 의사결정 구조가 근본적으로 다르며, 특히 베트남 제조·물류 시장은 초기 투자 민감도가 높아 TCO(Total Cost of Ownership) 분석 필수이나 IR 자료에 없음 [미확인]. 로봇 플랫폼 통합 시 하드웨어 파트너(ABB, Fanuc 등)와의 수익 분배 구조, 설치·유지보수 비용 부담 주체, 최소 계약 단위(라인당/센터당) 등 핵심 수익 설계 요소가 불명확하여 투자 판단 불가 [미확인]. 매출 $0 상태에서 $1M 투자 유치 시 18개월 런웨이 확보 가능 여부조차 검증 안 됨.</div></div><div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">B-2</span><span class="deep-title">하드웨어 통합 실행 리스크</span><span class="dvtag dv-r">고위험 미검증</span><span class="deep-arrow">▾</span></div><div class="deep-body">'범용 로봇 제어 시스템'이라는 포지셔닝은 기술적으로 매우 도전적이다. Universal Robots, ABB YuMi, Fanuc 등 이종 로봇 간 통합은 제어 프로토콜(ROS, proprietary SDK), 안전 인증(ISO 10218, CE), 현장 캘리브레이션 등 수십 가지 변수를 동시에 해결해야 하나 IR 자료는 이를 'OM-Brain'이라는 추상적 개념으로만 설명 [부분 확인]. Sereact(CTO 전직장) 등 경쟁사는 특정 로봇 플랫폼 + 특정 태스크(bin picking 등)로 범위를 좁혀 상용화했으나, 본 회사는 '모든 로봇, 모든 태스크' 접근으로 개발·검증 부담이 기하급수적으로 증가 [우려]. 베트남 현지 엔지니어 교육 계획은 언급되었으나, 로봇 통합 전문 인력 풀이 제한적인 베트남에서 6개월 내 상용 배치 역량 확보는 비현실적 [미확인].</div></div><div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">B-3</span><span class="deep-title">고객 검증 및 파일럿 구조</span><span class="dvtag dv-r">사전 검증 부재</span><span class="deep-arrow">▾</span></div><div class="deep-body">'협의 중인 고객 2건'은 LOI, MOU, 테스트베드 계약서 등 어떠한 구체적 증빙도 없어 실질적 수요 검증 불가 [미확인]. 산업용 로보틱스 도입은 통상 6~18개월의 PoC → 파일럿 → 상용화 단계를 거치며, 각 단계마다 엔지니어링팀 상주, 생산라인 중단 위험 부담, ROI 실증 등 고객사의 상당한 리소스 투입을 요구한다. 그러나 IR 자료는 '고객이 누구인지(업종/규모)', '어떤 태스크를 해결하려 하는지(palletizing/sorting/picking)', '현재 자동화율이 몇 %인지' 등 기본 정보조차 없어 파일럿 실행 가능성 판단 불가 [미확인]. Qualcomm Innovation Challenge Top 28은 기술 데모 수준 평가이며, 상업적 준비도(Commercial Readiness Level)와는 무관 [확인].</div></div><div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">B-4</span><span class="deep-title">베트남 시장 진입 전략</span><span class="dvtag dv-a">시장 분석 결여</span><span class="deep-arrow">▾</span></div><div class="deep-body">글로벌 산업용 로봇 시장 규모는 인용했으나 베트남 SAM(Serviceable Available Market) 추정이 전무하다 [미확인]. 베트남 제조·물류 섹터는 섬유·전자조립 등 노동집약형 산업 중심으로, 평균 인건비 월 $200~300 수준에서 로봇 자동화 ROI 확보가 쉽지 않으며, 특히 비정형 태스크(의류 파지, 소형 부품 분류 등)는 인간 작업자 대비 아직 비용 경쟁력이 낮다 [부분 확인]. Vietnam Logistics Business Association 출처 언급만으로는 구체적 니즈(예: 이커머스 풀필먼트 센터의 자동화율 목표, 냉장물류 특수 요구사항 등) 파악 불가 [미확인]. 경쟁 환경 분석 없음—Covariant, RightHand Robotics 등 글로벌 AI picking 솔루션이 아시아 시장 진출 중이며, 현지 통합사업자(SI)와의 경쟁도 고려 필요하나 전혀 언급 안 됨 [미확인].</div></div>
+<div class="deep-category-label">Category D — 팀 신뢰성 검증</div>
+<div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">D-1</span><span class="deep-title">CTO 실체 및 몰입도 검증</span><span class="dvtag dv-r">연결 고리 부재</span><span class="deep-arrow">▾</span></div><div class="deep-body">Bien Minh Tri는 Karlsruhe Institute of Technology 석사, Sereact·Bosch 경력, Vietnamese-German University 강사 등 개인 이력 자체는 우수하나 [확인], OPENMIND ROBOTICS와의 연결을 입증하는 외부 증거가 전무하다 [미확인]. 회사 웹사이트에 팀 소개 페이지 없음, LinkedIn에서 그의 프로필에 본 회사 창업 이력 없음, 베트남 기업등록부(Business Registration) 검색 시 그의 이름 미확인 [미확인]. 현재 Vietnamese-German University 전임 강사로 재직 중이며, 대학 강의 + 연구 외 풀타임 스타트업 운영이 가능한지 의문 [우려]. 만약 실제 CTO가 맞다면 지분 구조, 근무 형태(part-time/full-time), 대학과의 이해상충 해소 방안 등을 명확히 밝혀야 하나 IR 자료에 일절 언급 없음 [미확인].</div></div><div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">D-2</span><span class="deep-title">CFO 경력 허위 가능성</span><span class="dvtag dv-r">중대 의심</span><span class="deep-arrow">▾</span></div><div class="deep-body">Tran Thi Diem My가 'Entobel $33M 펀딩 주도'를 주장하나, Entobel의 공식 투자 발표문(Crunchbase, 회사 웹사이트, 언론 보도)에서 그녀의 이름이 전혀 등장하지 않는다 [미확인—허위 가능성 높음]. Entobel은 실제 2022년 $33M 시리즈 A를 유치했으며(투자자: BEENEXT, Granite Oak 등), 당시 CFO는 별도 인물로 확인됨 [확인]. 'Tran Thi Diem My'는 베트남에서 매우 흔한 이름으로, LinkedIn 검색 시 10명 이상의 동명이인이 존재하며 금융 경력을 가진 인물 특정 불가 [미확인]. 이러한 경력 과장은 투자 유치 과정에서 치명적 신뢰 손상을 초래하며, 실사(Due Diligence) 단계에서 즉시 탈락 사유가 된다 [확인]. 롯데벤처스는 반드시 재직 증명서, 추천인 인터뷰, 과거 거래 증빙 등을 통해 재검증 필요 [권고].</div></div><div class="deep-card"><div class="deep-hd" onclick="toggleDeep(this)"><span class="deep-num">D-3</span><span class="deep-title">COO 신원 불명 및 경력 모순</span><span class="dvtag dv-r">검증 불가</span><span class="deep-arrow">▾</span></div><div class="deep-body">Truong Quoc Dat이 '20년 경력, 한국·말레이시아·베트남 프로젝트 관리'를 주장하나, LinkedIn·공개 데이터베이스 검색 결과 10개 이상의 동명이인 중 해당 인물 특정 불가 [미확인]. 가장 일치하는 프로필은 2023년 베트남 대학 컴퓨터공학 졸업자로, 20년 경력 주장과 연령대가 맞지 않음 [모순]. 한국 프로젝트 관리 경력이 있다면 한국 법인 등록, 비자 기록, 협력사 증빙 등이 존재해야 하나 아무것도 확인 안 됨 [미확인]. 공동창업자 3인 모두 회사와의 실질적 연결 고리가 불투명한 상황은, (1) 팀이 실제로 존재하지 않거나, (2) IR 자료 작성 시 허위 정보를 의도적으로 삽입했거나, (3) 대리 작성자가 잘못된 정보를 기재한 경우 등을 시사하며, 어느 경우든 투자 진행 불가 [중대 우려].</div></div>
+
+  <!-- SWOT -->
+  <div class="sec">
+    <span class="sec-num">ANALYSIS</span>
+    <span class="sec-title">SWOT 분석</span>
+  </div>
+
+  <div class="swot-grid">
+    <div class="swot-card">
+      <div class="swot-title s">강점 (Strengths)</div>
+      <ul class="swot-list s"><li>산업용 로봇 자동화라는 성장 시장 타겟 (단, SAM/SOM 미확인)</li>
+<li>Qualcomm Innovation Challenge Top 28 선정 (기술 잠재력 일부 인정)</li>
+<li>CTO 개인의 검증된 로보틱스 전문성 (단, 회사 연결 고리 미확인)</li></ul>
+    </div>
+    <div class="swot-card">
+      <div class="swot-title w">약점 (Weaknesses)</div>
+      <ul class="swot-list w"><li>창업팀 이력의 신뢰성 심각한 의문—CFO Entobel 경력 검증 불가, COO 신원 특정 불가, CTO 회사 연결 고리 없음</li>
+<li>매출·고객·투자 이력 전무로 시장 검증 부재</li>
+<li>수익 모델, 단위 경제성, 경쟁 분석 구체화 부족</li>
+<li>실험실 데모 수준, 산업 현장 실증 없음</li>
+<li>회사 웹사이트에 팀 정보 부재로 투명성 결여</li></ul>
+    </div>
+    <div class="swot-card">
+      <div class="swot-title o">기회 (Opportunities)</div>
+      <ul class="swot-list o"><li>베트남 물류 자동화 수요 증가 (근거 데이터 필요)</li>
+<li>롯데글로벌로지스·마트 등과의 PoC 가능성</li>
+<li>동남아 제조·물류 시장 확장 잠재력</li></ul>
+    </div>
+    <div class="swot-card">
+      <div class="swot-title t">위협 (Threats)</div>
+      <ul class="swot-list t"><li>Sereact, Covariant 등 글로벌 AI 로보틱스 기업의 기술·자본 우위</li>
+<li>산업용 로봇 시장의 긴 판매 주기 및 높은 진입장벽</li>
+<li>팀 구성 진실성 의문으로 인한 투자자 신뢰 상실 위험</li>
+<li>CTO의 대학 전임직과 창업 간 시간 할당 충돌 가능성</li></ul>
+    </div>
+  </div>
+
+  <!-- VERDICT -->
+  <div class="sec" style="margin-bottom:12px;">
+    <span class="sec-num">VERDICT</span>
+    <span class="sec-title">최종 평가</span>
+  </div>
+
+  <div class="verdict-card">
+    <div class="vc-left">
+      <div class="vc-label">L-Camp Vietnam 2026 최종 평가</div>
+      <div class="vc-score-line">
+        <span class="vc-score">13</span>
+        <span class="vc-denom">/ 30</span>
+      </div>
+      <div class="vc-verdict">탈락</div>
+      <p class="vc-text">OPENMIND ROBOTICS는 산업용 로봇 자동화를 위한 범용 AI 브레인(OM-Brain)이라는 기술적으로 흥미로운 비전을 제시하나, **가장 큰 미확인 가정은 자기보고된 창업팀의 실존 여부 및 이력의 진실성**이다. CTO의 뛰어난 개인 경력은 확인되지만 본 회사와의 연결 고리가 전혀 없으며, CFO의 핵심 경력($33M Entobel 펀딩)은 외부 검증 불가, COO는 신원 특정조차 불가능하다. 기술 데모(UR10 로봇 영상)는 실험실 수준이며, 매출·고객·투자 이력 전무, 시장 세분화 및 경쟁 분석 부재로 사업 실행 가능성이 매우 불투명하다. 롯데 PoC 아이디어는 방향성만 있고 구체성이 결여되었다. **현 단계에서는 팀 구성의 신뢰성 자체가 입증되지 않아 투자 검토 불가 판단.**</p>
+    </div>
+    <div class="vc-right">
+      <ul class="vc-breakdown">
+        <li><span>A. 시장 매력도</span><span class="vc-pts">2 / 5</span></li>
+        <li><span>B. 비즈니스 우수성</span><span class="vc-pts">2 / 5</span></li>
+        <li><span>C. 사회적 가치</span><span class="vc-pts">3 / 5</span></li>
+        <li><span>D. 팀 역량</span><span class="vc-pts">2 / 5</span></li>
+        <li><span>E. 롯데 PoC 적합성</span><span class="vc-pts">4 / 10</span></li>
+        <li style="border-top:1px solid rgba(255,255,255,0.3);margin-top:4px;padding-top:8px;font-weight:700;"><span>합계</span><span class="vc-pts">13 / 30</span></li>
+      </ul>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <span>OPENMIND ROBOTICS COMPANY LIMITED · L-Camp Vietnam 2026 평가 리포트</span>
+  <span>평가 기준일 2026-06-02 · Confidential · Lotte Ventures</span>
+</footer>
+
+<script>
+  function toggleDeep(hd) {
+    const body = hd.nextElementSibling;
+    const arrow = hd.querySelector('.deep-arrow');
+    const open = body.classList.toggle('open');
+    arrow.style.transform = open ? 'rotate(180deg)' : '';
+  }
+</script>
+</body>
+</html>
